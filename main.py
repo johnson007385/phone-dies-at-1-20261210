@@ -1,14 +1,21 @@
-"""Deterministic entry: writes the chosen line to /output/entry.txt."""
-import os
+"""Phone Dies at 1%: one-line joke entry.
 
-LINE = "At 1%, I spent my phone's last breath texting 'omw' from the couch — it died an accomplice."
+Deterministic program: it emits the single chosen joke line
+to the file the sealed scorer reads, every run identical.
+"""
+
+from pathlib import Path
+
+JOKE = "At 1%, I spent my phone's last breath texting 'omw' from the couch — it died an accomplice."
+TARGET = Path("/output/entry.txt")
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+def emit() -> None:
+    # Gate check: the scorer accepts 1 to 140 characters.
+    assert 1 <= len(JOKE) <= 140
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(JOKE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
